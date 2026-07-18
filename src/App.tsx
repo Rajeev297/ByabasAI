@@ -43,6 +43,7 @@ import { testimonials, useCasesData, defaultDashboards, Dashboard, Feature } fro
 export default function App() {
   // Views: 'landing' | 'auth' | 'onboarding' | 'dashboard' | 'mobile-insights'
   const [currentView, setCurrentView] = useState<'landing' | 'auth' | 'onboarding' | 'dashboard' | 'mobile-insights'>('landing');
+  const [devMode, setDevMode] = useState(false);
   
   // Auth Screen State
   const [authMethod, setAuthMethod] = useState<'none' | 'google' | 'phone'>('none');
@@ -455,79 +456,45 @@ export default function App() {
         <div className="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-[#BF5AF2]/6 rounded-full blur-[140px] animate-pulse" style={{ animationDuration: '10s', animationDelay: '-3s' }}></div>
       </div>
 
-      {/* TOP HIGH-FIDELITY SIMULATION SWITCHER HEADER */}
-      <div className="sticky top-0 z-[100] w-full bg-[#171b26]/95 backdrop-blur-md border-b border-[#ffffff]/10 px-4 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xl">
-        <div className="flex items-center gap-2">
-          <span className="flex h-2.5 w-2.5 relative">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-indigo-500"></span>
-          </span>
-          <span className="text-xs font-mono tracking-wider uppercase text-[#c7c4d6]/90 font-bold flex items-center gap-1.5">
-            ByabasAI Prototype <span className="text-[10px] text-gray-500 font-normal">v3.0</span>
-          </span>
-        </div>
-        
-        {/* Navigation Selector Shell */}
-        <div className="flex flex-wrap items-center justify-center gap-1.5">
-          <button 
-            onClick={() => setCurrentView('landing')}
-            className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 ${
-              currentView === 'landing' 
-                ? 'bg-[#5856d6] text-white shadow-lg' 
-                : 'bg-[#1c1f2a] text-[#c7c4d6] hover:bg-[#313540] hover:text-white'
-            }`}
-          >
-            Product Landing
-          </button>
-          
-          <button 
-            onClick={() => setCurrentView('auth')}
-            className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 ${
-              currentView === 'auth' 
-                ? 'bg-[#5856d6] text-white shadow-lg' 
-                : 'bg-[#1c1f2a] text-[#c7c4d6] hover:bg-[#313540] hover:text-white'
-            }`}
-          >
-            Secure Sign-up
-          </button>
+      {/* DEV MODE TOGGLE BADGE */}
+      <button
+        onClick={() => setDevMode(!devMode)}
+        className={`fixed top-2 left-2 z-[200] px-2 py-0.5 rounded text-[9px] font-mono font-bold uppercase tracking-widest transition-all duration-200 border ${
+          devMode
+            ? 'bg-[#5856d6]/30 border-[#5856d6]/60 text-[#c2c1ff] opacity-100'
+            : 'bg-[#1c1f2a]/60 border-[#ffffff]/5 text-gray-500 opacity-40 hover:opacity-100 hover:border-[#ffffff]/15'
+        }`}
+      >
+        DEV
+      </button>
 
-          <button 
-            onClick={() => {
-              setCurrentView('onboarding');
-              setOnboardingStep(1);
-            }}
-            className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 ${
-              currentView === 'onboarding' 
-                ? 'bg-[#5856d6] text-white shadow-lg' 
-                : 'bg-[#1c1f2a] text-[#c7c4d6] hover:bg-[#313540] hover:text-white'
-            }`}
-          >
-            Onboarding Wizard
-          </button>
-          
-          <button 
-            onClick={() => setCurrentView('dashboard')}
-            className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 ${
-              currentView === 'dashboard' 
-                ? 'bg-[#5856d6] text-white shadow-lg' 
-                : 'bg-[#1c1f2a] text-[#c7c4d6] hover:bg-[#313540] hover:text-white'
-            }`}
-          >
-            Dynamic Workspace
-          </button>
-          
-          <button 
-            onClick={() => setCurrentView('mobile-insights')}
-            className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 ${
-              currentView === 'mobile-insights' 
-                ? 'bg-[#5856d6] text-white shadow-lg' 
-                : 'bg-[#1c1f2a] text-[#c7c4d6] hover:bg-[#313540] hover:text-white'
-            }`}
-          >
-            Mobile App View
-          </button>
+      {/* DEV MODE VIEW SWITCHER PANEL */}
+      {devMode && (
+        <div className="fixed top-8 left-2 z-[200] bg-[#1c1f2a]/95 backdrop-blur-md border border-[#ffffff]/10 p-2 rounded-xl shadow-2xl flex flex-col gap-1 min-w-[160px]">
+          {[
+            { label: 'Product Landing', view: 'landing' as const },
+            { label: 'Secure Sign-up', view: 'auth' as const },
+            { label: 'Onboarding Wizard', view: 'onboarding' as const },
+            { label: 'Dynamic Workspace', view: 'dashboard' as const },
+            { label: 'Mobile App View', view: 'mobile-insights' as const },
+          ].map((item) => (
+            <button
+              key={item.view}
+              onClick={() => {
+                if (item.view === 'onboarding') setOnboardingStep(1);
+                setCurrentView(item.view);
+              }}
+              className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 text-left ${
+                currentView === item.view
+                  ? 'bg-[#5856d6] text-white shadow-lg'
+                  : 'text-[#c7c4d6] hover:bg-[#313540] hover:text-white'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
         </div>
-      </div>
+      )}
 
       {/* RENDER ACTIVE SCREEN VIEW */}
       <div className="flex-grow flex flex-col">
