@@ -1,0 +1,6 @@
+{
+  "name": "ByabasAI",
+  "description": "An AI-powered conversational operating system and business intelligence workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
